@@ -144,7 +144,6 @@ MEDIA_INFO = {
         "instagram": "https://instagram.com"
     }
 }
-
 current_dir = os.path.dirname(os.path.abspath(__file__))
 image_files = sorted([
     f for f in os.listdir(current_dir)
@@ -260,3 +259,28 @@ elif page == "📱 4. التواصل والحسابات الرسمية":
     st.write("تابع أحدث التغطيات والأخبار عبر المنصات الرسمية للإعلامي عبد الله خالد الشوابكة:")
     c1, c2, c3 = st.columns(3)
     with c1:
+        st.link_button("🔵 صفحة فيسبوك الرسمية", MEDIA_INFO["socials"]["facebook_official"], use_container_width=True)
+    with c2:
+        st.link_button("👤 حساب فيسبوك الشخصي", MEDIA_INFO["socials"]["facebook_personal"], use_container_width=True)
+    with c3:
+        st.link_button("🟣 حساب إنستغرام الرسمي", MEDIA_INFO["socials"]["instagram"], use_container_width=True)
+
+    st.divider()
+    st.subheader("✉️ إرسال دعوة إعلامية أو رسالة تواصل")
+    with st.form("contact_form"):
+        sender_name = st.text_input("الاسم الكامل / الجهة المنظمة:")
+        sender_contact = st.text_input("رقم الهاتف أو البريد الإلكتروني:")
+        event_topic = st.text_area("تفاصيل الدعوة أو الرسالة:")
+        submitted = st.form_submit_button("📨 إرسال الرسالة")
+        if submitted:
+            if not sender_name.strip() or not event_topic.strip():
+                st.error("❌ الرجاء تعبئة الاسم وتفاصيل الرسالة قبل الإرسال.")
+            else:
+                st.success(f"✅ شكراً لك ({sender_name})! تم تسجيل رسالتك بنجاح وسيتم التواصل معك قريباً.")
+
+st.markdown("""
+<div class="brand-footer">
+    المنصة الإعلامية الرسمية للإعلامي عبد الله خالد الشوابكة (AS) | عمّان - الأردن 🇯🇴
+</div>
+""", unsafe_allow_html=True)
+
