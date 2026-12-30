@@ -167,7 +167,7 @@ elif page == "📸 3. معرض الصور الإعلامي":
         try:
             st.image("photo1.jpg", caption="ملتقى مستقبل الإعلام والاتصال", use_container_width=True)
         except Exception:
-            st.info("ℹ️ أضف صورة باسم photo1.jpg في GitHub لتظهر هنا")
+            st.info("image  (1)")
             
         try:
             st.image("photo3.jpg", caption="حفل تخريج برنامج إعداد القيادات الشبابية", use_container_width=True)
