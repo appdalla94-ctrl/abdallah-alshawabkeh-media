@@ -265,18 +265,24 @@ elif page == "📱 4. التواصل والحسابات الرسمية":
     with c3:
         st.link_button("🟣 حساب إنستغرام الرسمي", MEDIA_INFO["socials"]["instagram"], use_container_width=True)
 
-    st.divider()
-    st.subheader("✉️ إرسال دعوة إعلامية أو رسالة تواصل")
+      st.divider()
+    st.subheader("✉️ إرسال دعوة إعلامية أو رسالة مباشرة عبر واتساب")
     with st.form("contact_form"):
         sender_name = st.text_input("الاسم الكامل / الجهة المنظمة:")
-        sender_contact = st.text_input("رقم الهاتف أو البريد الإلكتروني:")
         event_topic = st.text_area("تفاصيل الدعوة أو الرسالة:")
-        submitted = st.form_submit_button("📨 إرسال الرسالة")
+        submitted = st.form_submit_button("📲 تجهيز الرسالة للإرسال عبر واتساب")
+        
         if submitted:
             if not sender_name.strip() or not event_topic.strip():
-                st.error("❌ الرجاء تعبئة الاسم وتفاصيل الرسالة قبل الإرسال.")
+                st.error("❌ الرجاء تعبئة الاسم وتفاصيل الرسالة أولاً.")
             else:
-                st.success(f"✅ شكراً لك ({sender_name})! تم تسجيل رسالتك بنجاح وسيتم التواصل معك قريباً.")
+                import urllib.parse
+                phone_number = "962785358055"  # ضع رقم هاتفك هنا مع رمز الأردن 962
+                msg = f"مرحباً أستاذ عبد الله، معك {sender_name}.\nتفاصيل الدعوة/الرسالة:\n{event_topic}"
+                whatsapp_url = f"https://wa.me{phone_number}?text={urllib.parse.quote(msg)}"
+                st.success("✅ الرسالة جاهزة! اضغط على الزر الأخضر بالأسفل لإرسالها مباشرة:")
+                st.link_button("🟢 إرسال الآن عبر واتساب", whatsapp_url, use_container_width=True)
+
 
 st.markdown("""
 <div class="brand-footer">
