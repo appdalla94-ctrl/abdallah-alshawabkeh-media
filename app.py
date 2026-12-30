@@ -286,12 +286,11 @@ elif page == "📱 4. التواصل والحسابات الرسمية":
     st.title("📱 الحسابات الرسمية والتواصل المباشر")
     st.write("تابع أحدث التغطيات والأخبار عبر الصفحات الرسمية للإعلامي عبد الله خالد الشوابكة:")
     c1, c2, c3 = st.columns(3)
-    with c1:
-        st.link_button("🔵 صفحة فيسبوك الرسمية", MEDIA_INFO["socials"]["facebook_official"], use_container_width=True)
-    with c2:
-        st.link_button("🌐 صفحة المتابعين العامة", MEDIA_INFO["socials"]["facebook_public"], use_container_width=True)
-    with c3:
-        st.link_button("🟣 حساب إنستغرام الرسمي", MEDIA_INFO["socials"]["instagram"], use_container_width=True)
+    "socials": {
+        "facebook_official": "https://facebook.com" + "abdullah.alshobaki/",
+        "facebook_public": "https://facebook.com" + "abdallah.alshawabkehh/",
+        "instagram": "https://instagram.com" + "abdallah__alshawabkeh/"
+    }
 
     st.divider()
     st.subheader("✉️ إرسال دعوة إعلامية أو رسالة مباشرة عبر واتساب")
