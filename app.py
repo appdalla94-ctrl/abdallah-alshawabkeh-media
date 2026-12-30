@@ -141,9 +141,9 @@ MEDIA_INFO = {
         }
     ],
     "socials": {
-        "facebook_official": "https://facebook.com",
-        "facebook_public": "https://facebook.com",
-        "instagram": "https://instagram.com"
+        "facebook_official": "/".join(["https://facebook.com", "abdullah.alshobaki"]),
+        "facebook_public": "/".join(["https://facebook.com", "abdallah.alshawabkehh"]),
+        "instagram": "/".join(["https://instagram.com", "abdallah__alshawabkeh"])
     }
 }
 if "uploaded_gallery" not in st.session_state:
@@ -286,11 +286,12 @@ elif page == "📱 4. التواصل والحسابات الرسمية":
     st.title("📱 الحسابات الرسمية والتواصل المباشر")
     st.write("تابع أحدث التغطيات والأخبار عبر الصفحات الرسمية للإعلامي عبد الله خالد الشوابكة:")
     c1, c2, c3 = st.columns(3)
-    "socials": {
-        "facebook_official": "https://facebook.com" + "abdullah.alshobaki/",
-        "facebook_public": "https://facebook.com" + "abdallah.alshawabkehh/",
-        "instagram": "https://instagram.com" + "abdallah__alshawabkeh/"
-    }
+    with c1:
+        st.link_button("🔵 صفحة فيسبوك الرسمية", MEDIA_INFO["socials"]["facebook_official"], use_container_width=True)
+    with c2:
+        st.link_button("🌐 صفحة المتابعين العامة", MEDIA_INFO["socials"]["facebook_public"], use_container_width=True)
+    with c3:
+        st.link_button("🟣 حساب إنستغرام الرسمي", MEDIA_INFO["socials"]["instagram"], use_container_width=True)
 
     st.divider()
     st.subheader("✉️ إرسال دعوة إعلامية أو رسالة مباشرة عبر واتساب")
@@ -303,7 +304,7 @@ elif page == "📱 4. التواصل والحسابات الرسمية":
         else:
             msg = f"مرحباً أستاذ عبد الله، معك {sender_name}.\nتفاصيل الدعوة/الرسالة:\n{event_topic}"
             encoded_msg = urllib.parse.quote(msg)
-            whatsapp_url = f"https://whatsapp.com{MEDIA_INFO['phone']}&text={encoded_msg}"
+            whatsapp_url = "/".join(["https://whatsapp.com", f"send?phone={MEDIA_INFO['phone']}&text={encoded_msg}"])
             st.success("✅ الرسالة جاهزة! اضغط على الزر الأخضر بالأسفل لإرسالها مباشرة:")
             st.link_button("🟢 إرسال الآن عبر واتساب", whatsapp_url, use_container_width=True)
 
