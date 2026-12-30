@@ -1,4 +1,5 @@
 import os
+import urllib.parse
 import streamlit as st
 from PIL import Image
 
@@ -112,6 +113,7 @@ input, textarea {
 MEDIA_INFO = {
     "name": "عبد الله خالد الشوابكة",
     "initials": "AS",
+    "phone": "962785358055",
     "title": "إعلامي شاب • عريف حفلات ومؤتمرات • ناشط شبابي أردني",
     "location": "عمّان - المملكة الأردنية الهاشمية",
     "education": "حاصل على الدبلوم الدولي البريطاني العالي في إدارة الموارد البشرية (HRM) بتقدير امتياز مع مرتبة الشرف من جامعة بيرسون الدولية - بريطانيا وكلية لومينوس الجامعية التقنية، وطالب في جامعة الشرق الأوسط (MEU).",
@@ -138,10 +140,10 @@ MEDIA_INFO = {
             "details": "إلقاء الكلمة الختامية للفعالية التي جسدت روح العطاء والانتماء والعمل التطوعي لدى الشباب الأردني."
         }
     ],
-        "socials": {
-        "facebook_official": "https://www.facebook.com/abdullah.alshobaki/",
-        "facebook_personal": "https://www.facebook.com/abdallah.alshawabkehh/",
-        "instagram": "https://www.instagram.com/abdallah__alshawabkeh/"
+    "socials": {
+        "facebook_official": "https://facebook.com",
+        "facebook_personal": "https://facebook.com",
+        "instagram": "https://instagram.com"
     }
 }
 current_dir = os.path.dirname(os.path.abspath(__file__))
@@ -265,24 +267,20 @@ elif page == "📱 4. التواصل والحسابات الرسمية":
     with c3:
         st.link_button("🟣 حساب إنستغرام الرسمي", MEDIA_INFO["socials"]["instagram"], use_container_width=True)
 
-      st.divider()
+    st.divider()
     st.subheader("✉️ إرسال دعوة إعلامية أو رسالة مباشرة عبر واتساب")
-    with st.form("contact_form"):
-        sender_name = st.text_input("الاسم الكامل / الجهة المنظمة:")
-        event_topic = st.text_area("تفاصيل الدعوة أو الرسالة:")
-        submitted = st.form_submit_button("📲 تجهيز الرسالة للإرسال عبر واتساب")
-        
-        if submitted:
-            if not sender_name.strip() or not event_topic.strip():
-                st.error("❌ الرجاء تعبئة الاسم وتفاصيل الرسالة أولاً.")
-            else:
-                import urllib.parse
-                phone_number = "962785358055"  # ضع رقم هاتفك هنا مع رمز الأردن 962
-                msg = f"مرحباً أستاذ عبد الله، معك {sender_name}.\nتفاصيل الدعوة/الرسالة:\n{event_topic}"
-                whatsapp_url = f"https://wa.me{phone_number}?text={urllib.parse.quote(msg)}"
-                st.success("✅ الرسالة جاهزة! اضغط على الزر الأخضر بالأسفل لإرسالها مباشرة:")
-                st.link_button("🟢 إرسال الآن عبر واتساب", whatsapp_url, use_container_width=True)
-
+    sender_name = st.text_input("الاسم الكامل / الجهة المنظمة:")
+    event_topic = st.text_area("تفاصيل الدعوة أو الرسالة:")
+    
+    if st.button("📲 تجهيز الرسالة للإرسال عبر واتساب"):
+        if not sender_name.strip() or not event_topic.strip():
+            st.error("❌ الرجاء تعبئة الاسم وتفاصيل الرسالة أولاً.")
+        else:
+            msg = f"مرحباً أستاذ عبد الله، معك {sender_name}.\nتفاصيل الدعوة/الرسالة:\n{event_topic}"
+            encoded_msg = urllib.parse.quote(msg)
+            whatsapp_url = f"https://whatsapp.com{MEDIA_INFO['phone']}&text={encoded_msg}"
+            st.success("✅ الرسالة جاهزة! اضغط على الزر الأخضر بالأسفل لإرسالها مباشرة:")
+            st.link_button("🟢 إرسال الآن عبر واتساب", whatsapp_url, use_container_width=True)
 
 st.markdown("""
 <div class="brand-footer">
