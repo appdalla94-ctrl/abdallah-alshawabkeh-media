@@ -138,10 +138,10 @@ MEDIA_INFO = {
             "details": "إلقاء الكلمة الختامية للفعالية التي جسدت روح العطاء والانتماء والعمل التطوعي لدى الشباب الأردني."
         }
     ],
-    "socials": {
-        "facebook_official": "https://facebook.com",
-        "facebook_personal": "https://facebook.com",
-        "instagram": "https://instagram.com"
+        "socials": {
+        "facebook_official": "https://www.facebook.com/abdullah.alshobaki/",
+        "facebook_personal": "https://www.facebook.com/abdallah.alshawabkehh/",
+        "instagram": "https://www.instagram.com/abdallah__alshawabkeh/"
     }
 }
 current_dir = os.path.dirname(os.path.abspath(__file__))
