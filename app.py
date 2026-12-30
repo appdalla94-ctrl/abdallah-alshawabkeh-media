@@ -51,7 +51,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ==========================================
-# 2. قاعدة بيانات المعلومات المنشورة للإعلامي
+# 2. قاعدة بيانات المعلومات والروابط الحقيقية للإعلامي
 # ==========================================
 MEDIA_INFO = {
     "name": "عبد الله خالد الشوابكة",
@@ -153,40 +153,25 @@ elif page == "🎤 2. المحطات والفعاليات الإعلامية":
         """, unsafe_allow_html=True)
 
 # ==========================================
-# الواجهة الثالثة: معرض الصور الإعلامي (صور مثبتة + رفع إضافي)
+# الواجهة الثالثة: معرض الصور الإعلامي (صور GitHub الخمس)
 # ==========================================
 elif page == "📸 3. معرض الصور الإعلامي":
     st.title("📸 معرض الصور والتغطيات الإعلامية")
     st.write("لقطات توثيقية من أبرز المؤتمرات والفعاليات التي قدّمها الإعلامي عبد الله خالد الشوابكة:")
     st.divider()
 
-    # عرض الصور المثبتة في مستودع GitHub تلقائياً
     col_img1, col_img2 = st.columns(2)
     
     with col_img1:
-        try:
-            st.image("photo1.jpg", caption="ملتقى مستقبل الإعلام والاتصال", use_container_width=True)
-        except Exception:
-            st.info("image  (1)")
-            
-        try:
-            st.image("photo3.jpg", caption="حفل تخريج برنامج إعداد القيادات الشبابية", use_container_width=True)
-        except Exception:
-            st.info("ℹ️ أضف صورة باسم photo3.jpg في GitHub لتظهر هنا")
+        st.image("image (1).jpg", caption="ملتقى مستقبل الإعلام والاتصال", use_container_width=True)
+        st.image("image (3).jpg", caption="حفل تخريج برنامج إعداد القيادات الشبابية", use_container_width=True)
+        st.image("image (5).jpg", caption="مشاركات إعلامية وحوارات شبابية", use_container_width=True)
 
     with col_img2:
-        try:
-            st.image("photo2.jpg", caption="قمة حوارات المستقبل - مركز الحسين الثقافي", use_container_width=True)
-        except Exception:
-            st.info("ℹ️ أضف صورة باسم photo2.jpg في GitHub لتظهر هنا")
-            
-        try:
-            st.image("photo4.jpg", caption="فعاليات ومبادرات شبابية وطنية", use_container_width=True)
-        except Exception:
-            st.info("ℹ️ أضف صورة باسم photo4.jpg في GitHub لتظهر هنا")
+        st.image("image (2).jpg", caption="قمة حوارات المستقبل - مركز الحسين الثقافي", use_container_width=True)
+        st.image("image (4).jpg", caption="فعاليات ومبادرات شبابية وطنية", use_container_width=True)
 
     st.divider()
-    # إتاحة رفع صور إضافية مباشرة أثناء التصفح
     uploaded_photos = st.file_uploader(
         "📤 إضافة صور جديدة للمعاينة الفورية (JPG / PNG):",
         type=["jpg", "jpeg", "png"],
