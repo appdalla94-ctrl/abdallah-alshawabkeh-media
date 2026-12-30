@@ -1,51 +1,125 @@
+import os
 import streamlit as st
 from PIL import Image
 
 # ==========================================
-# 1. إعدادات الصفحة والتنسيق العربي (Full RTL)
+# 1. إعدادات الصفحة والهوية البصرية الإعلامية (Media Brand Identity)
 # ==========================================
 st.set_page_config(
-    page_title="الإعلامي عبد الله خالد الشوابكة",
+    page_title="الإعلامي عبد الله خالد الشوابكة | المنصة الرسمية",
     page_icon="🎙️",
     layout="wide"
 )
 
 st.markdown("""
     <style>
-    /* توجيه الصفحة بالكامل من اليمين إلى اليسار */
+    @import url('https://googleapis.com');
+
+    /* تطبيق الخط العربي الموحد والاتجاه من اليمين لليسار */
     html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"], [data-testid="stSidebar"], .main, .block-container {
         direction: rtl !important;
         text-align: right !important;
+        font-family: 'Cairo', sans-serif !important;
     }
-    h1, h2, h3, h4, h5, h6, p, label, span, div, li {
+    h1, h2, h3, h4, h5, h6, p, label, span, div, li, button {
         direction: rtl !important;
         text-align: right !important;
+        font-family: 'Cairo', sans-serif !important;
     }
-    /* تنسيق الترويسة */
-    .hero-box {
-        background: linear-gradient(135deg, #1e293b 0%, #941A1E 100%);
-        color: white !important;
-        padding: 30px 25px;
-        border-radius: 15px;
+
+    /* شعار الهوية البصرية (Monogram Emblem) */
+    .brand-logo {
+        width: 85px;
+        height: 85px;
+        margin: 0 auto 12px auto;
+        background: linear-gradient(135deg, #0B192C 0%, #8B1E24 100%);
+        border: 3px solid #C5A059;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #C5A059 !important;
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        box-shadow: 0 4px 15px rgba(197, 160, 89, 0.35);
+    }
+
+    /* ترويسة الهوية البصرية الرئيسية */
+    .hero-banner {
+        background: linear-gradient(135deg, #0B192C 0%, #162B4D 55%, #8B1E24 100%);
+        color: #FFFFFF !important;
+        padding: 35px 25px;
+        border-radius: 16px;
+        border-bottom: 5px solid #C5A059;
         text-align: center !important;
-        margin-bottom: 25px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        margin-bottom: 28px;
+        box-shadow: 0 8px 24px rgba(11, 25, 44, 0.2);
     }
-    .hero-box h1, .hero-box p {
-        color: white !important;
+    .hero-banner h1, .hero-banner p, .hero-banner div {
         text-align: center !important;
     }
-    .card {
-        background-color: #f8f9fa;
-        padding: 20px;
+    .hero-banner h1 {
+        color: #FFFFFF !important;
+        font-weight: 800;
+        font-size: 2.3rem;
+        margin-bottom: 6px;
+    }
+    .hero-subtitle {
+        color: #C5A059 !important;
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+    .hero-location {
+        color: #E2E8F0 !important;
+        font-size: 0.95rem;
+    }
+
+    /* بطاقات المحتوى بهوية كحلية وذهبية */
+    .media-card {
+        background-color: #FFFFFF;
+        padding: 22px;
         border-radius: 12px;
-        border-right: 5px solid #941A1E;
-        margin-bottom: 15px;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        border-right: 5px solid #8B1E24;
+        border-top: 1px solid #E2E8F0;
+        border-left: 1px solid #E2E8F0;
+        border-bottom: 1px solid #E2E8F0;
+        margin-bottom: 16px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.04);
     }
+    .media-card h4 {
+        color: #0B192C !important;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+    .gold-badge {
+        background-color: #0B192C;
+        color: #C5A059 !important;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        display: inline-block;
+        margin-bottom: 10px;
+        border: 1px solid #C5A059;
+    }
+
+    /* تنسيق حقول الإدخال */
     input, textarea {
         direction: rtl !important;
         text-align: right !important;
+    }
+
+    /* تذييل الهوية البصرية */
+    .brand-footer {
+        text-align: center !important;
+        padding: 15px;
+        margin-top: 30px;
+        border-top: 2px solid #C5A059;
+        color: #0B192C !important;
+        font-size: 0.9rem;
+        font-weight: 600;
     }
     </style>
 """, unsafe_allow_html=True)
@@ -55,7 +129,8 @@ st.markdown("""
 # ==========================================
 MEDIA_INFO = {
     "name": "عبد الله خالد الشوابكة",
-    "title": "إعلامي شاب، عريف حفلات، وناشط شبابي أردني",
+    "initials": "AS",
+    "title": "إعلامي شاب • عريف حفلات ومؤتمرات • ناشط شبابي أردني",
     "location": "عمّان - المملكة الأردنية الهاشمية",
     "education": "حاصل على الدبلوم الدولي البريطاني العالي في إدارة الموارد البشرية (HRM) بتقدير امتياز مع مرتبة الشرف من جامعة بيرسون الدولية - بريطانيا وكلية لومينوس الجامعية التقنية، وطالب في جامعة الشرق الأوسط (MEU).",
     "bio": (
@@ -92,125 +167,100 @@ MEDIA_INFO = {
     }
 }
 
+# البحث التلقائي عن الصور المرفوعة في المستودع
+current_dir = os.path.dirname(os.path.abspath(__file__))
+image_files = sorted([
+    f for f in os.listdir(current_dir)
+    if f.lower().endswith((".jpg", ".jpeg", ".png"))
+])
+
 # ==========================================
-# 3. القائمة الجانبية للتنقل بين الواجهات الأربع
+# 3. القائمة الجانبية بهوية الإعلامي
 # ==========================================
-st.sidebar.markdown("## 🧭 القائمة الرئيسية")
-st.sidebar.info("اختر الواجهة التي ترغب بتصفحها:")
+st.sidebar.markdown(f"""
+    <div style="text-align: center; padding: 10px 0;">
+        <div class="brand-logo">{MEDIA_INFO['initials']}</div>
+        <h3 style="text-align: center !important; color: #0B192C; margin-bottom: 2px;">عبد الله الشوابكة</h3>
+        <p style="text-align: center !important; color: #8B1E24; font-size: 0.85rem; font-weight: 700;">المنصة الإعلامية الرسمية</p>
+    </div>
+""", unsafe_allow_html=True)
+
+st.sidebar.markdown("---")
 page = st.sidebar.radio(
-    "الانتقال إلى:",
+    "🧭 تصفح أقسام المنصة:",
     [
-        "🏠 1. الرئيسية والنبذة التعريفية",
+        "🏠 1. الرئيسية والبطاقة التعريفية",
         "🎤 2. المحطات والفعاليات الإعلامية",
-        "📸 3. معرض الصور الإعلامي",
+        "📸 3. معرض الصور والتغطيات",
         "📱 4. التواصل والحسابات الرسمية"
     ]
 )
 
 st.sidebar.markdown("---")
-st.sidebar.caption("تطبيق تعريفي تفاعلي | مطوّر بلغة Python")
+st.sidebar.caption("© جميع الحقوق محفوظة للإعلامي عبد الله خالد الشوابكة")
 
 # ==========================================
-# الواجهة الأولى: الرئيسية والنبذة التعريفية
+# الواجهة الأولى: الرئيسية والبطاقة التعريفية
 # ==========================================
-if page == "🏠 1. الرئيسية والنبذة التعريفية":
+if page == "🏠 1. الرئيسية والبطاقة التعريفية":
     st.markdown(f"""
-        <div class="hero-box">
-            <h1>🎙️ الإعلامي {MEDIA_INFO['name']}</h1>
-            <p>{MEDIA_INFO['title']} | 📍 {MEDIA_INFO['location']}</p>
+        <div class="hero-banner">
+            <div class="brand-logo">{MEDIA_INFO['initials']}</div>
+            <h1>الإعلامي {MEDIA_INFO['name']}</h1>
+            <div class="hero-subtitle">{MEDIA_INFO['title']}</div>
+            <div class="hero-location">📍 {MEDIA_INFO['location']}</div>
         </div>
     """, unsafe_allow_html=True)
 
-    col1, col2 = st.columns([2, 1])
-    with col1:
+    col_profile, col_bio, col_stats = st.columns([1.1, 1.8, 1.1])
+
+    with col_profile:
+        st.subheader("🖼️ الصورة الرسمية")
+        if image_files:
+            first_img = os.path.join(current_dir, image_files[0])
+            st.image(first_img, caption="الإعلامي عبد الله خالد الشوابكة", use_container_width=True)
+        else:
+            st.info("الصورة الشخصية الرسمية")
+
+    with col_bio:
         st.subheader("📌 السيرة التعريفية")
-        st.markdown(f"<div class='card'>{MEDIA_INFO['bio']}</div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='media-card'><span class='gold-badge'>نبذة إعلامية</span><p>{MEDIA_INFO['bio']}</p></div>", unsafe_allow_html=True)
 
         st.subheader("🎓 المؤهلات العلمية والأكاديمية")
-        st.markdown(f"<div class='card'>{MEDIA_INFO['education']}</div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='media-card'><span class='gold-badge'>التحصيل الأكاديمي</span><p>{MEDIA_INFO['education']}</p></div>", unsafe_allow_html=True)
 
-    with col2:
-        st.subheader("📊 إحصائيات التواجد الرقمي")
+    with col_stats:
+        st.subheader("📊 الحضور الرقمي")
         st.metric("متابعو فيسبوك", "+5,750 متابع")
         st.metric("متابعو إنستغرام", "+4,330 متابع")
-        st.metric("المشاركات الوطنية", "مؤتمرات وحوارات شبابية")
+        st.metric("التخصص الإعلامي", "تقديم وتيسير المؤتمرات")
 
 # ==========================================
 # الواجهة الثانية: المحطات والفعاليات الإعلامية
 # ==========================================
 elif page == "🎤 2. المحطات والفعاليات الإعلامية":
     st.title("🎤 أبرز الفعاليات والمشاركات الإعلامية")
-    st.write("سجل لأبرز المؤتمرات والملتقيات التي قدّمها أو شارك فيها الإعلامي عبد الله الشوابكة:")
+    st.write("سجل لأبرز المؤتمرات والملتقيات الوطنية التي قدّمها أو شارك فيها الإعلامي عبد الله الشوابكة:")
     st.divider()
 
     for idx, event in enumerate(MEDIA_INFO["events"], start=1):
         st.markdown(f"""
-            <div class="card">
-                <h4>{idx}. {event['title']}</h4>
-                <p><b>📍 المكان والجهة:</b> {event['place']}</p>
+            <div class="media-card">
+                <span class="gold-badge">محطة إعلامية #{idx}</span>
+                <h4>{event['title']}</h4>
+                <p><b>📍 المكان والجهة المنظمة:</b> {event['place']}</p>
                 <p>{event['details']}</p>
             </div>
         """, unsafe_allow_html=True)
 
 # ==========================================
-# الواجهة الثالثة: معرض الصور الإعلامي (صور GitHub الخمس)
+# الواجهة الثالثة: معرض الصور والتغطيات
 # ==========================================
-elif page == "📸 3. معرض الصور الإعلامي":
+elif page == "📸 3. معرض الصور والتغطيات":
     st.title("📸 معرض الصور والتغطيات الإعلامية")
     st.write("لقطات توثيقية من أبرز المؤتمرات والفعاليات التي قدّمها الإعلامي عبد الله خالد الشوابكة:")
     st.divider()
 
-    col_img1, col_img2 = st.columns(2)
-    
-    with col_img1:
-        st.image("image (1).jpg", caption="ملتقى مستقبل الإعلام والاتصال", use_container_width=True)
-        st.image("image (3).jpg", caption="حفل تخريج برنامج إعداد القيادات الشبابية", use_container_width=True)
-        st.image("image (5).jpg", caption="مشاركات إعلامية وحوارات شبابية", use_container_width=True)
-
-    with col_img2:
-        st.image("image (2).jpg", caption="قمة حوارات المستقبل - مركز الحسين الثقافي", use_container_width=True)
-        st.image("image (4).jpg", caption="فعاليات ومبادرات شبابية وطنية", use_container_width=True)
-
-    st.divider()
-    uploaded_photos = st.file_uploader(
-        "📤 إضافة صور جديدة للمعاينة الفورية (JPG / PNG):",
-        type=["jpg", "jpeg", "png"],
-        accept_multiple_files=True
-    )
-
-    if uploaded_photos:
-        st.success(f"تم تحميل {len(uploaded_photos)} صورة إضافية!")
-        extra_cols = st.columns(2)
-        for i, photo in enumerate(uploaded_photos):
-            img = Image.open(photo)
-            with extra_cols[i % 2]:
-                st.image(img, caption=f"صورة إضافية #{i+1}", use_container_width=True)
-
-# ==========================================
-# الواجهة الرابعة: التواصل والحسابات الرسمية
-# ==========================================
-elif page == "📱 4. التواصل والحسابات الرسمية":
-    st.title("📱 الحسابات الرسمية والتواصل المباشر")
-    st.write("تابع أحدث التغطيات والأخبار عبر المنصات الرسمية للإعلامي عبد الله خالد الشوابكة:")
-
-    c1, c2, c3 = st.columns(3)
-    with c1:
-        st.link_button("🔵 صفحة فيسبوك الرسمية", MEDIA_INFO["socials"]["facebook_official"], use_container_width=True)
-    with c2:
-        st.link_button("👤 حساب فيسبوك الشخصي", MEDIA_INFO["socials"]["facebook_personal"], use_container_width=True)
-    with c3:
-        st.link_button("🟣 حساب إنستغرام الرسمي", MEDIA_INFO["socials"]["instagram"], use_container_width=True)
-
-    st.divider()
-    st.subheader("✉️ إرسال دعوة إعلامية أو رسالة تواصل")
-    with st.form("contact_form"):
-        sender_name = st.text_input("الاسم الكامل / الجهة المنظمة:")
-        sender_contact = st.text_input("رقم الهاتف أو البريد الإلكتروني:")
-        event_topic = st.text_area("تفاصيل الدعوة أو الرسالة:")
-        submitted = st.form_submit_button("📨 إرسال الرسالة")
-
-        if submitted:
-            if not sender_name.strip() or not event_topic.strip():
-                st.error("❌ الرجاء تعبئة الاسم وتفاصيل الرسالة قبل الإرسال.")
-            else:
-                st.success(f"✅ شكراً لك ({sender_name})! تم تسجيل رسالتك بنجاح وسيتم التواصل معك قريباً.")
+    captions = [
+        "ملتقى مستقبل الإعلام والاتصال",
+        "قمة حوارات المستقبل - مركز الحسين الثقافي",
