@@ -86,9 +86,9 @@ MEDIA_INFO = {
         }
     ],
     "socials": {
-        "facebook_official": "https://www.facebook.com/abdullah.alshobaki/",
-        "facebook_personal": "https://www.facebook.com/abdallah.alshawabkehh/",
-        "instagram": "https://www.instagram.com/abdallah__alshawabkeh/"
+        "facebook_official": "https://facebook.com",
+        "facebook_personal": "https://facebook.com",
+        "instagram": "https://instagram.com"
     }
 }
 
@@ -153,28 +153,53 @@ elif page == "🎤 2. المحطات والفعاليات الإعلامية":
         """, unsafe_allow_html=True)
 
 # ==========================================
-# الواجهة الثالثة: معرض الصور الإعلامي
+# الواجهة الثالثة: معرض الصور الإعلامي (صور مثبتة + رفع إضافي)
 # ==========================================
 elif page == "📸 3. معرض الصور الإعلامي":
-    st.title("📸 معرض الصور والتغطيات")
-    st.write("يمكنك استعراض الصور الإعلامية أو رفع صور جديدة من الفعاليات لعرضها مباشرة في المعرض:")
+    st.title("📸 معرض الصور والتغطيات الإعلامية")
+    st.write("لقطات توثيقية من أبرز المؤتمرات والفعاليات التي قدّمها الإعلامي عبد الله خالد الشوابكة:")
+    st.divider()
 
-    # أداة رفع صور مباشرة لتخصيص المعرض بصور الإعلامي
+    # عرض الصور المثبتة في مستودع GitHub تلقائياً
+    col_img1, col_img2 = st.columns(2)
+    
+    with col_img1:
+        try:
+            st.image("photo1.jpg", caption="ملتقى مستقبل الإعلام والاتصال", use_container_width=True)
+        except Exception:
+            st.info("ℹ️ أضف صورة باسم photo1.jpg في GitHub لتظهر هنا")
+            
+        try:
+            st.image("photo3.jpg", caption="حفل تخريج برنامج إعداد القيادات الشبابية", use_container_width=True)
+        except Exception:
+            st.info("ℹ️ أضف صورة باسم photo3.jpg في GitHub لتظهر هنا")
+
+    with col_img2:
+        try:
+            st.image("photo2.jpg", caption="قمة حوارات المستقبل - مركز الحسين الثقافي", use_container_width=True)
+        except Exception:
+            st.info("ℹ️ أضف صورة باسم photo2.jpg في GitHub لتظهر هنا")
+            
+        try:
+            st.image("photo4.jpg", caption="فعاليات ومبادرات شبابية وطنية", use_container_width=True)
+        except Exception:
+            st.info("ℹ️ أضف صورة باسم photo4.jpg في GitHub لتظهر هنا")
+
+    st.divider()
+    # إتاحة رفع صور إضافية مباشرة أثناء التصفح
     uploaded_photos = st.file_uploader(
-        "📤 ارفع صوراً للإعلامي عبد الله الشوابكة من جهازك (JPG / PNG):",
+        "📤 إضافة صور جديدة للمعاينة الفورية (JPG / PNG):",
         type=["jpg", "jpeg", "png"],
         accept_multiple_files=True
     )
 
     if uploaded_photos:
-        st.success(f"تم تحميل {len(uploaded_photos)} صورة بنجاح!")
-        cols = st.columns(2)
+        st.success(f"تم تحميل {len(uploaded_photos)} صورة إضافية!")
+        extra_cols = st.columns(2)
         for i, photo in enumerate(uploaded_photos):
             img = Image.open(photo)
-            with cols[i % 2]:
-                st.image(img, caption=f"تغطية إعلامية #{i+1} - عبد الله الشوابكة", use_container_width=True)
-    else:
-        st.info("ℹ️ لعرض صورك الشخصية هنا: اضغط على زر 'Browse files' بالأعلى واختر الصور المحفوظة لديك من فيسبوك أو إنستغرام (أو أضف مجلد images في مستودع GitHub).")
+            with extra_cols[i % 2]:
+                st.image(img, caption=f"صورة إضافية #{i+1}", use_container_width=True)
 
 # ==========================================
 # الواجهة الرابعة: التواصل والحسابات الرسمية
