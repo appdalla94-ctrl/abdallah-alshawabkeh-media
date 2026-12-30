@@ -3,7 +3,7 @@ import streamlit as st
 from PIL import Image
 
 # ==========================================
-# 1. إعدادات الصفحة والهوية البصرية الإعلامية (Media Brand Identity)
+# 1. إعدادات الصفحة والهوية البصرية الإعلامية
 # ==========================================
 st.set_page_config(
     page_title="الإعلامي عبد الله خالد الشوابكة | المنصة الرسمية",
@@ -15,7 +15,6 @@ st.markdown("""
     <style>
     @import url('https://googleapis.com');
 
-    /* تطبيق الخط العربي الموحد والاتجاه من اليمين لليسار */
     html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"], [data-testid="stSidebar"], .main, .block-container {
         direction: rtl !important;
         text-align: right !important;
@@ -27,7 +26,6 @@ st.markdown("""
         font-family: 'Cairo', sans-serif !important;
     }
 
-    /* شعار الهوية البصرية (Monogram Emblem) */
     .brand-logo {
         width: 85px;
         height: 85px;
@@ -45,7 +43,6 @@ st.markdown("""
         box-shadow: 0 4px 15px rgba(197, 160, 89, 0.35);
     }
 
-    /* ترويسة الهوية البصرية الرئيسية */
     .hero-banner {
         background: linear-gradient(135deg, #0B192C 0%, #162B4D 55%, #8B1E24 100%);
         color: #FFFFFF !important;
@@ -76,7 +73,6 @@ st.markdown("""
         font-size: 0.95rem;
     }
 
-    /* بطاقات المحتوى بهوية كحلية وذهبية */
     .media-card {
         background-color: #FFFFFF;
         padding: 22px;
@@ -105,13 +101,11 @@ st.markdown("""
         border: 1px solid #C5A059;
     }
 
-    /* تنسيق حقول الإدخال */
     input, textarea {
         direction: rtl !important;
         text-align: right !important;
     }
 
-    /* تذييل الهوية البصرية */
     .brand-footer {
         text-align: center !important;
         padding: 15px;
@@ -167,7 +161,6 @@ MEDIA_INFO = {
     }
 }
 
-# البحث التلقائي عن الصور المرفوعة في المستودع
 current_dir = os.path.dirname(os.path.abspath(__file__))
 image_files = sorted([
     f for f in os.listdir(current_dir)
@@ -264,3 +257,12 @@ elif page == "📸 3. معرض الصور والتغطيات":
     captions = [
         "ملتقى مستقبل الإعلام والاتصال",
         "قمة حوارات المستقبل - مركز الحسين الثقافي",
+        "حفل تخريج برنامج إعداد القيادات الشبابية",
+        "فعاليات ومبادرات شبابية وطنية",
+        "مشاركات إعلامية وحوارات شبابية"
+    ]
+
+    if image_files:
+        col_img1, col_img2 = st.columns(2)
+        for idx, img_name in enumerate(image_files):
+            img_path = os.path.join(current_dir, img_name)
