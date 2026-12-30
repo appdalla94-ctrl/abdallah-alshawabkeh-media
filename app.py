@@ -142,10 +142,13 @@ MEDIA_INFO = {
     ],
     "socials": {
         "facebook_official": "https://facebook.com",
-        "facebook_personal": "https://facebook.com",
+        "facebook_public": "https://facebook.com",
         "instagram": "https://instagram.com"
     }
 }
+if "uploaded_gallery" not in st.session_state:
+    st.session_state.uploaded_gallery = []
+
 current_dir = os.path.dirname(os.path.abspath(__file__))
 image_files = sorted([
     f for f in os.listdir(current_dir)
@@ -221,6 +224,43 @@ elif page == "📸 3. معرض الصور والتغطيات":
     st.title("📸 معرض الصور والتغطيات الإعلامية")
     st.write("لقطات توثيقية من أبرز المؤتمرات والفعاليات التي قدّمها الإعلامي عبد الله خالد الشوابكة:")
     st.divider()
+
+    st.subheader("📤 إدارة الصور المرفوعة (رفع وحذف)")
+    col_up1, col_up2 = st.columns([2, 1])
+    with col_up1:
+        new_photos = st.file_uploader(
+            "اختر صورة أو أكثر لإضافتها إلى المعرض (JPG / PNG):",
+            type=["jpg", "jpeg", "png"],
+            accept_multiple_files=True,
+            key="photo_uploader"
+        )
+    with col_up2:
+        photo_caption = st.text_input("وصف الصورة (اختياري):", placeholder="مثال: تغطية مؤتمر الشباب")
+        if st.button("➕ تثبيت الصور في المعرض"):
+            if new_photos:
+                for p in new_photos:
+                    cap_text = photo_caption.strip() if photo_caption.strip() else p.name
+                    st.session_state.uploaded_gallery.append({
+                        "name": p.name,
+                        "data": p.getvalue(),
+                        "caption": cap_text
+                    })
+                st.success("✅ تمت إضافة الصور إلى المعرض بنجاح!")
+            else:
+                st.warning("⚠️ اختر صورة أولاً قبل الضغط على زر التثبيت.")
+
+    if len(st.session_state.uploaded_gallery) > 0:
+        st.markdown("#### 🖼️ الصور المضافة حديثاً (يمكنك حذف أي صورة):")
+        up_cols = st.columns(2)
+        for idx, item in enumerate(st.session_state.uploaded_gallery):
+            with up_cols[idx % 2]:
+                st.image(item["data"], caption=item["caption"], use_container_width=True)
+                if st.button(f"🗑️ حذف هذه الصورة (#{idx + 1})", key=f"del_photo_{idx}"):
+                    st.session_state.uploaded_gallery.pop(idx)
+                    st.rerun()
+        st.divider()
+
+    st.subheader("🏛️ أرشيف التغطيات الإعلامية المثبتة")
     captions = [
         "ملتقى مستقبل الإعلام والاتصال",
         "قمة حوارات المستقبل - مركز الحسين الثقافي",
@@ -240,30 +280,16 @@ elif page == "📸 3. معرض الصور والتغطيات":
                 with col_img2:
                     st.image(img_path, caption=cap, use_container_width=True)
     else:
-        st.info("ℹ️ لم يتم العثور على صور في المستودع حالياً.")
-
-    st.divider()
-    uploaded_photos = st.file_uploader(
-        "📤 إضافة صور جديدة للمعاينة الفورية (JPG / PNG):",
-        type=["jpg", "jpeg", "png"],
-        accept_multiple_files=True
-    )
-    if uploaded_photos:
-        st.success(f"تم تحميل {len(uploaded_photos)} صورة إضافية!")
-        extra_cols = st.columns(2)
-        for i, photo in enumerate(uploaded_photos):
-            img = Image.open(photo)
-            with extra_cols[i % 2]:
-                st.image(img, caption=f"صورة إضافية #{i+1}", use_container_width=True)
+        st.info("ℹ️ لا توجد صور مثبتة في المستودع حالياً.")
 
 elif page == "📱 4. التواصل والحسابات الرسمية":
     st.title("📱 الحسابات الرسمية والتواصل المباشر")
-    st.write("تابع أحدث التغطيات والأخبار عبر المنصات الرسمية للإعلامي عبد الله خالد الشوابكة:")
+    st.write("تابع أحدث التغطيات والأخبار عبر الصفحات الرسمية للإعلامي عبد الله خالد الشوابكة:")
     c1, c2, c3 = st.columns(3)
     with c1:
         st.link_button("🔵 صفحة فيسبوك الرسمية", MEDIA_INFO["socials"]["facebook_official"], use_container_width=True)
     with c2:
-        st.link_button("👤 حساب فيسبوك الشخصي", MEDIA_INFO["socials"]["facebook_personal"], use_container_width=True)
+        st.link_button("🌐 صفحة المتابعين العامة", MEDIA_INFO["socials"]["facebook_public"], use_container_width=True)
     with c3:
         st.link_button("🟣 حساب إنستغرام الرسمي", MEDIA_INFO["socials"]["instagram"], use_container_width=True)
 
